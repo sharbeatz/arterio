@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import { BulbOutlined } from "@ant-design/icons";
 
 import styles from "./Sidebar.module.scss";
@@ -10,10 +10,12 @@ interface SidebarProps {
 export const Sidebar = ({ onNavigate }: SidebarProps) => {
   return (
     <div className={styles.sidebar}>
-      <div className={styles.logo}>
-        <div className={styles.logoIcon}>A</div>
-        <span>Arterio</span>
-      </div>
+      <Link to="/" className={styles.logoLink} onClick={onNavigate}>
+        <div className={styles.logo}>
+          <div className={styles.logoIcon}>A</div>
+          <span>Arterio</span>
+        </div>
+      </Link>
 
       <div className={styles.navigation}>
         <span className={styles.sectionTitle}>МЕНЮ</span>
