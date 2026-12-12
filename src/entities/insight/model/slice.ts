@@ -15,7 +15,9 @@ export const insightSlice = createSlice({
   initialState,
   reducers: {
     addInsight: (state, action: PayloadAction<Insight>) => {
-      state.items.push(action.payload);
+      if (!state.items.some((item) => item.id === action.payload.id)) {
+        state.items.push(action.payload);
+      }
     },
 
     updateInsight: (state, action: PayloadAction<Insight>) => {

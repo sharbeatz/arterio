@@ -3,6 +3,7 @@ import ruRU from "antd/locale/ru_RU";
 import { Route, Routes, HashRouter } from "react-router";
 import { GoalDetailsPage, GoalsPage } from "@/pages/goals-page";
 import { InsightsPage } from "@/pages/insights-page";
+import { StatisticsPage } from "@/pages/statistics-page";
 import { MainLayout } from "@/widgets/main-layout";
 import { LandingPage } from "@/pages/landing-page";
 
@@ -30,6 +31,7 @@ function App() {
               <Route path="/insights" element={<InsightsPage />} />
               <Route path="/goals" element={<GoalsPage />} />
               <Route path="/goals/:goalId" element={<GoalDetailsPage />} />
+              <Route path="/statistics" element={<StatisticsPage />} />
             </Route>
           </Routes>
         </HashRouter>

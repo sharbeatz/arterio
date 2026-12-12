@@ -1,0 +1,86 @@
+@use "@/app/styles/variables" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 880px;
+  padding: 32px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page .title {
+  margin: 0;
+}
+
+.day,
+.empty {
+  border-radius: $radius-lg;
+  box-shadow: 0 2px 12px rgb(32 36 43 / 4%);
+}
+
+.empty :global(.ant-card-body) {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+}
+
+.page .dayTitle {
+  margin: 0 0 20px;
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 12px;
+}
+
+.event .insight {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-full;
+  color: $color-text-primary;
+  background-color: $color-accent-soft;
+  font-size: 13px;
+}
+
+.insight-created {
+  background-color: $color-inspiration;
+}
+
+.goal-completed {
+  background-color: $color-mood-accent;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .day :global(.ant-card-body) {
+    padding: 16px;
+  }
+}

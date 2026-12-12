@@ -9,6 +9,6 @@ export {
   setGoalTaskCompleted,
 } from "./model/slice";
 
-export { getGoals, getGoalById } from "./model/selectors";
+export { getGoals, getGoalById, getGoalProgress } from "./model/selectors";
 export type { Goal, GoalDetails, GoalTask } from "./model/types";
 export { GoalProgress } from "./ui/goal-progress/GoalProgress";

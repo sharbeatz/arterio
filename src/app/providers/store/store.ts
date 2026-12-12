@@ -1,4 +1,8 @@
-import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import {
+  configureStore,
+  combineReducers,
+  type UnknownAction,
+} from "@reduxjs/toolkit";
 import {
   persistReducer,
   persistStore,
@@ -12,11 +16,34 @@ import {
 
 import { insightSlice } from "@/entities/insight";
 import { goalSlice } from "@/entities/goal";
+import { activityReducer } from "@/entities/activity";
 
-const rootReducer = combineReducers({
+import { migrate, persistVersion } from "./migrations";
+import { trackGoalActivity } from "./trackGoalActivity";
+
+const combinedReducer = combineReducers({
   insight: insightSlice.reducer,
   goal: goalSlice.reducer,
+  activity: activityReducer,
 });
+
+export type RootState = ReturnType<typeof combinedReducer>;
+
+const rootReducer = (
+  state: RootState | undefined,
+  action: UnknownAction,
+): RootState => {
+  const next = combinedReducer(state, action);
+  if (!state) return next;
+
+  const activity = trackGoalActivity(
+    next.activity,
+    state.goal.items,
+    next.goal.items,
+    action,
+  );
+  return activity === next.activity ? next : { ...next, activity };
+};
 
 const storage = {
   getItem: async (key: string): Promise<string | null> => {
@@ -34,7 +61,9 @@ const storage = {
 
 const persistConfig = {
   key: "root",
+  version: persistVersion,
   storage,
+  migrate,
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
@@ -51,5 +80,4 @@ export const store = configureStore({
 
 export const persistor = persistStore(store);
 
-export type RootState = ReturnType<typeof rootReducer>;
 export type AppDispatch = typeof store.dispatch;

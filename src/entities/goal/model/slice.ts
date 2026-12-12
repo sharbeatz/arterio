@@ -11,6 +11,10 @@ interface GoalTaskRef {
   taskId: string;
 }
 
+interface SetGoalTaskCompleted extends GoalTaskRef {
+  completed: boolean;
+}
+
 const initialState: GoalState = { items: [] };
 
 export const goalSlice = createSlice({
@@ -19,10 +23,13 @@ export const goalSlice = createSlice({
   reducers: {
     addGoal: {
       reducer: (state, { payload }: PayloadAction<Goal>) => {
-        state.items.push(payload);
+        if (!state.items.some((goal) => goal.id === payload.id)) {
+          state.items.push(payload);
+        }
       },
-      prepare: (details: GoalDetails): { payload: Goal } => ({
+      prepare: (details: GoalDetails) => ({
         payload: { ...details, id: nanoid(), tasks: [] },
+        meta: { occurredAt: new Date().toISOString() },
       }),
     },
     updateGoal: (
@@ -70,14 +77,17 @@ export const goalSlice = createSlice({
         goal.tasks = goal.tasks.filter((item) => item.id !== payload.taskId);
       }
     },
-    setGoalTaskCompleted: (
-      state,
-      { payload }: PayloadAction<GoalTaskRef & { completed: boolean }>,
-    ) => {
-      const goal = state.items.find((item) => item.id === payload.goalId);
-      const task = goal?.tasks.find((item) => item.id === payload.taskId);
+    setGoalTaskCompleted: {
+      reducer: (state, { payload }: PayloadAction<SetGoalTaskCompleted>) => {
+        const goal = state.items.find((item) => item.id === payload.goalId);
+        const task = goal?.tasks.find((item) => item.id === payload.taskId);
 
-      if (task) task.completed = payload.completed;
+        if (task) task.completed = payload.completed;
+      },
+      prepare: (payload: SetGoalTaskCompleted) => ({
+        payload,
+        meta: { eventId: nanoid(), occurredAt: new Date().toISOString() },
+      }),
     },
   },
 });
