@@ -3,6 +3,7 @@ import {
   BulbOutlined,
   CheckOutlined,
   FlagOutlined,
+  HeartOutlined,
   TrophyOutlined,
 } from "@ant-design/icons";
 import { Card, Empty, Segmented, Timeline, Typography } from "antd";
@@ -19,6 +20,7 @@ const filters: { value: ActivityFilter; label: string }[] = [
   { value: "all", label: "Все события" },
   { value: "goal", label: "Цели" },
   { value: "insight", label: "Инсайты" },
+  { value: "mood", label: "Настроение" },
 ];
 
 const eventDetails = {
@@ -26,6 +28,7 @@ const eventDetails = {
   "goal-created": { label: "Создана цель", Icon: FlagOutlined },
   "task-completed": { label: "Выполнена подзадача", Icon: CheckOutlined },
   "goal-completed": { label: "Выполнена цель", Icon: TrophyOutlined },
+  "mood-created": { label: "Записано настроение", Icon: HeartOutlined },
 };
 
 const timeFormat = new Intl.DateTimeFormat("ru-RU", {
@@ -43,7 +46,10 @@ const ActivityItem = ({ event }: { event: ActivityEvent }) => (
       </time>
       <span>{eventDetails[event.type].label}</span>
     </Text>
-    <Text strong>{event.title}</Text>
+    <Text strong>
+      {event.title}
+      {event.type === "mood-created" && ` · ${event.rating} из 5`}
+    </Text>
     {event.type === "task-completed" && (
       <Text type="secondary">Цель «{event.goalTitle}»</Text>
     )}
@@ -79,6 +85,8 @@ export const StatisticsPage = () => {
         </Title>
         <Segmented<ActivityFilter>
           aria-label="Источник событий"
+          className={styles.filters}
+          classNames={{ label: styles.filterLabel }}
           options={filters}
           value={filter}
           onChange={setFilter}

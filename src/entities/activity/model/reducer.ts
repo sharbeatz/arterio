@@ -2,6 +2,7 @@ import { createReducer } from "@reduxjs/toolkit";
 
 import { addGoal } from "@/entities/goal";
 import { addInsight, type Insight } from "@/entities/insight";
+import { addMoodEntry, getMoodRating } from "@/entities/mood-entry";
 
 import type { ActivityState, InsightCreatedEvent } from "./types";
 
@@ -40,6 +41,20 @@ export const activityReducer = createReducer(
             entityId: payload.id,
             occurredAt: meta.occurredAt,
             title: payload.title,
+          });
+        }
+      })
+      .addCase(addMoodEntry, (state, { payload }) => {
+        const id = `mood-created:${payload.id}`;
+        if (!state.items.some((item) => item.id === id)) {
+          state.items.push({
+            id,
+            source: "mood",
+            type: "mood-created",
+            entityId: payload.id,
+            occurredAt: payload.createdAt,
+            title: getMoodRating(payload.rating).label,
+            rating: payload.rating,
           });
         }
       });

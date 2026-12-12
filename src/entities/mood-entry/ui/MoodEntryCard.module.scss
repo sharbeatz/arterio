@@ -1,0 +1,72 @@
+@use "@/app/styles/variables" as *;
+
+.card {
+  border-radius: $radius-lg;
+  box-shadow: 0 2px 12px rgb(32 36 43 / 4%);
+
+  :global(.ant-card-body) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+  }
+}
+
+.header,
+.summary,
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header {
+  justify-content: space-between;
+}
+
+.emoji {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-md;
+  background-color: $color-mood-accent;
+  font-size: 24px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  time {
+    font-size: 12px;
+  }
+}
+
+.tags {
+  flex-wrap: wrap;
+  gap: 6px;
+
+  :global(.ant-tag) {
+    margin: 0;
+  }
+}
+
+.card .note {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 768px) {
+  .card :global(.ant-card-body) {
+    padding: 16px;
+  }
+
+  .header,
+  .summary {
+    gap: 8px;
+  }
+}

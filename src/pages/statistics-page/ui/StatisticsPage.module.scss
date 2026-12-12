@@ -71,8 +71,16 @@
   background-color: $color-inspiration;
 }
 
-.goal-completed {
+.goal-completed,
+.mood-created {
   background-color: $color-mood-accent;
+}
+
+@media (max-width: 480px) {
+  .filters .filterLabel {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 768px) {

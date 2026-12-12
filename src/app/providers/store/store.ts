@@ -17,6 +17,7 @@ import {
 import { insightSlice } from "@/entities/insight";
 import { goalSlice } from "@/entities/goal";
 import { activityReducer } from "@/entities/activity";
+import { moodSlice } from "@/entities/mood-entry";
 
 import { migrate, persistVersion } from "./migrations";
 import { trackGoalActivity } from "./trackGoalActivity";
@@ -24,6 +25,7 @@ import { trackGoalActivity } from "./trackGoalActivity";
 const combinedReducer = combineReducers({
   insight: insightSlice.reducer,
   goal: goalSlice.reducer,
+  mood: moodSlice.reducer,
   activity: activityReducer,
 });
 

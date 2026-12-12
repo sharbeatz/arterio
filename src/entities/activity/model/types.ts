@@ -1,3 +1,5 @@
+import type { MoodRating } from "@/entities/mood-entry";
+
 interface ActivityEventBase {
   id: string;
   entityId: string;
@@ -13,6 +15,11 @@ export type InsightCreatedEvent = ActivityEventBase & {
 
 export type ActivityEvent =
   | InsightCreatedEvent
+  | (ActivityEventBase & {
+      source: "mood";
+      type: "mood-created";
+      rating: MoodRating;
+    })
   | (ActivityEventBase & {
       source: "goal";
       type: "goal-created" | "goal-completed";
