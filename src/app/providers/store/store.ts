@@ -11,9 +11,11 @@ import {
 } from "redux-persist";
 
 import { insightSlice } from "@/entities/insight";
+import { goalSlice } from "@/entities/goal";
 
 const rootReducer = combineReducers({
   insight: insightSlice.reducer,
+  goal: goalSlice.reducer,
 });
 
 const storage = {

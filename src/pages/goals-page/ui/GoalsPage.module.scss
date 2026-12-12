@@ -1,0 +1,155 @@
+@use "@/app/styles/variables" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+}
+
+.header,
+.detailHeader,
+.taskHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  border-radius: $radius-lg;
+  box-shadow: 0 2px 12px rgb(32 36 43 / 4%);
+
+  :global(.ant-card-body) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+}
+
+.cardHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: auto;
+}
+
+.page .title,
+.page .description {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  white-space: pre-wrap;
+}
+
+.title .goalLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  color: inherit;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  color: $color-text-primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.detailHeader {
+  align-items: flex-start;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: $color-surface;
+  border-radius: $radius-lg;
+}
+
+.tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+
+  & + & {
+    border-top: 1px solid $color-background;
+  }
+}
+
+.taskCheckbox {
+  min-width: 0;
+  min-height: 32px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.taskCompleted {
+  color: $color-text-secondary;
+  text-decoration: line-through;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .header,
+  .taskHeader {
+    flex-wrap: wrap;
+  }
+
+  .card :global(.ant-card-body) {
+    padding: 16px;
+  }
+}

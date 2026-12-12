@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router";
-import { BulbOutlined } from "@ant-design/icons";
+import { BulbOutlined, FlagOutlined } from "@ant-design/icons";
 
 import styles from "./Sidebar.module.scss";
 
@@ -29,6 +29,17 @@ export const Sidebar = ({ onNavigate }: SidebarProps) => {
         >
           <BulbOutlined />
           <span>Инсайты</span>
+        </NavLink>
+
+        <NavLink
+          to="/goals"
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            `${styles.navLink} ${isActive ? styles.active : ""}`
+          }
+        >
+          <FlagOutlined />
+          <span>Мои цели</span>
         </NavLink>
       </div>
 

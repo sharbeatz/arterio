@@ -1,6 +1,7 @@
 import { ConfigProvider, App as AntdApp } from "antd";
 import ruRU from "antd/locale/ru_RU";
 import { Route, Routes, HashRouter } from "react-router";
+import { GoalDetailsPage, GoalsPage } from "@/pages/goals-page";
 import { InsightsPage } from "@/pages/insights-page";
 import { MainLayout } from "@/widgets/main-layout";
 import { LandingPage } from "@/pages/landing-page";
@@ -27,6 +28,8 @@ function App() {
             <Route element={<MainLayout />}>
               <Route path="/" element={<LandingPage />} />
               <Route path="/insights" element={<InsightsPage />} />
+              <Route path="/goals" element={<GoalsPage />} />
+              <Route path="/goals/:goalId" element={<GoalDetailsPage />} />
             </Route>
           </Routes>
         </HashRouter>
